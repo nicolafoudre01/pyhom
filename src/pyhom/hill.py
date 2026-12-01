@@ -1,5 +1,5 @@
 """
-Hill (P) tensor of an ellipsoidal inclusion by numerical integration over the sphere.
+Hill's polarization tensor (P-tensor) of an ellipsoidal inclusion by numerical integration over the sphere.
 
     fC0(x, y, C4, a)       integrand,  x = (1 - cos(theta)) / 2 ,  y = phi / (2 pi)
                            x, y scalars -> one point (6,6);  x, y arrays of shape (N,) -> all points at once (N,6,6)
