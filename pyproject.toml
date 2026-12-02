@@ -1,16 +1,47 @@
+
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=61", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pyhom"
+name = "pyhom-micromech"
 version = "0.1.0"
 description = "Homogenization of heterogeneous materials (Hill tensor, Mori-Tanaka, self-consistent)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Nicolas Olive-Leriche", email = "nicolo67160@gmail.com" }
+]
 requires-python = ">=3.9"
 dependencies = ["numpy"]
 
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Physics",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://github.com/nicolafoudre01/pyhom"
+Repository = "https://github.com/nicolafoudre01/pyhom"
+Documentation = "https://github.com/nicolafoudre01/pyhom/tree/main/documentation"
+Issues = "https://github.com/nicolafoudre01/pyhom/issues"
+
 [project.optional-dependencies]
-dev = ["pytest", "scipy", "matplotlib"]
+dev = [
+    "pytest",
+    "scipy",
+    "matplotlib",
+    "build",
+    "twine"
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
