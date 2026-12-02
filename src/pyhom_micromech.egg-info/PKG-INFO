@@ -1,0 +1,65 @@
+Metadata-Version: 2.4
+Name: pyhom-micromech
+Version: 0.1.0
+Summary: Homogenization of heterogeneous materials (Hill tensor, Mori-Tanaka, self-consistent)
+Author-email: Nicolas Olive-Leriche <nicolo67160@gmail.com>
+License: MIT
+Project-URL: Homepage, https://github.com/nicolafoudre01/pyhom
+Project-URL: Repository, https://github.com/nicolafoudre01/pyhom
+Project-URL: Documentation, https://github.com/nicolafoudre01/pyhom/tree/main/documentation
+Project-URL: Issues, https://github.com/nicolafoudre01/pyhom/issues
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Science/Research
+Classifier: Topic :: Scientific/Engineering :: Physics
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.9
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Operating System :: OS Independent
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: numpy
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: scipy; extra == "dev"
+Requires-Dist: matplotlib; extra == "dev"
+Requires-Dist: build; extra == "dev"
+Requires-Dist: twine; extra == "dev"
+Dynamic: license-file
+
+![Python](https://img.shields.io/badge/Language-Python-3776AB?logo=python&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green?logo=opensourceinitiative)
+
+# pyhom
+
+Homogenization of the effective elastic properties of heterogeneous materials.
+Only depends on `numpy`.
+
+```python
+from pyhom import isotropic_stiffness, bulk_shear, moritanaka, selfconsistent
+
+L = [isotropic_stiffness(100, 40), isotropic_stiffness(200, 100)]
+fv = [0.5, 0.5]
+print(bulk_shear(selfconsistent(fv, L)[0]))
+print(bulk_shear(moritanaka(fv, L, matrix=0)))
+```
+
+**Convention**: fourth-order tensors are 6x6 Mandel matrices, MFront ordering
+(xx, yy, zz, xy, xz, yz), factor sqrt(2) on shear components.
+
+Install and test:
+
+    pip install -e .[dev]
+    pytest
+
+For usage as a library in another project, run :
+
+    pip install git+https://github.com/nicolafoudre01/pyhom.git
+
+## License
+
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details
