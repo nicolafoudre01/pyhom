@@ -27,6 +27,10 @@ For usage as a library in another project, run :
 
     pip install git+https://github.com/nicolafoudre01/pyhom.git
 
+or
+
+    pip install pyhom-micromech
+
 ## License
 
 This project is licensed under the MIT License.
