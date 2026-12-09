@@ -66,12 +66,12 @@ Voids work as inclusions in Mori-Tanaka (zero stiffness is fine, only the matrix
 ## Typical use
 
 ```python
-from pyhom import isotropic_stiffness, bulk_shear, mori_tanaka, selfconsistent
+from pyhom import isotropic_stiffness, bulk_shear, moritanaka, selfconsistent
 
 L = [isotropic_stiffness(100, 40), isotropic_stiffness(200, 100)]
 fv = [0.5, 0.5]
 L_sc, Q_star, n_iter = selfconsistent(fv, L)
-L_mt = mori_tanaka(fv, L, matrix=0, a=(5, 1, 1), n=48)      # 5:1:1 inclusions
+L_mt = moritanaka(fv, L, matrix=0, a=(5, 1, 1), n=48)      # 5:1:1 inclusions
 print(bulk_shear(L_sc), bulk_shear(L_mt))
 ```
 
